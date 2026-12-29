@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 STATE_FILE = "alwars_state.json"
-MAX_CHARS = 3500  # Safely under Discord's 4096-char embed limit
+MAX_CHARS = 3500
 
 HEADERS = {
     "User-Agent": (
@@ -20,86 +20,142 @@ HEADERS = {
 
 ALWARS = [
     {
+        "num": 1,
         "name": "Mudal Alwars (Poigai, Bhoothath & Pey Alwars)",
+        "real_names": "Kasara Yogi (Poigai), Bhutha Yogi (Bhoothath), Mahada Yogi (Pey)",
+        "avatara_sthalam": "Thiruvekka (Kanchipuram), Thirukkadalmallai (Mahabalipuram) & Thirumayilai (Mylapore)",
         "thirunakshatram": "Aippasi – Thiruvonam, Avittam & Sadhayam",
-        "avatara_sthalam": "Thiruvekka (Kanchipuram), Thirukkadalmallai & Thirumayilai",
         "amsam": "Panchajanyam (Conch), Kaumodaki (Mace) & Nandakam (Sword)",
+        "acharyan": "Senai Mudhaliar (Vishwaksenar)",
         "works": "Mudhal, Irandam & Munram Thiruvandhadhi",
         "url": "https://acharyas.koyil.org/index.php/2012/10/22/mudhalazhwargal-english/",
     },
     {
-        "name": "Thirumazhisai Alwar (Bhaktisara)",
+        "num": 2,
+        "name": "Thirumazhisai Alwar",
+        "real_names": "Bhaktisara, Sivavakkiyar",
+        "avatara_sthalam": "Thirumazhisai (near Chennai)",
         "thirunakshatram": "Thai – Magam",
-        "avatara_sthalam": "Thirumazhisai",
         "amsam": "Sudarshana Chakram (Lord's Discus)",
+        "acharyan": "Pey Alwar",
         "works": "Nanmugan Thiruvandhadhi, Thiruchandha Viruththam",
         "url": "https://acharyas.koyil.org/index.php/2013/01/16/thirumazhisai-azhwar-english/",
     },
     {
-        "name": "Nammalwar (Sri Satakopa)",
-        "thirunakshatram": "Vaigasi – Visakam",
+        "num": 3,
+        "name": "Nammalwar",
+        "real_names": "Maran, Sri Satakopa, Parankusa, Vakula Bhushana",
         "avatara_sthalam": "Thirukkurugur (Alwar Thirunagari)",
+        "thirunakshatram": "Vaigasi – Visakam",
         "amsam": "Vishwaksenar (Senai Mudhaliar)",
+        "acharyan": "Senai Mudhaliar",
         "works": "Thiruviruththam, Thiruvasiriyam, Periya Thiruvandhadhi, Thiruvaimozhi",
         "url": "https://acharyas.koyil.org/index.php/2012/08/18/nammazhwar-english/",
     },
     {
+        "num": 4,
         "name": "Madhurakavi Alwar",
-        "thirunakshatram": "Chithirai – Chithirai",
+        "real_names": "Madhurakavi, Innisai Padiyar",
         "avatara_sthalam": "Thirukkolur",
+        "thirunakshatram": "Chithirai – Chithirai",
         "amsam": "Kumudar / Garudar",
+        "acharyan": "Nammalwar",
         "works": "Kanninun Chiruthambu",
         "url": "https://acharyas.koyil.org/index.php/2013/01/17/madhurakavi-azhwar-english/",
     },
     {
+        "num": 5,
         "name": "Kulasekara Alwar",
+        "real_names": "Kulasekara Perumal, Kolli Kavalan, Koodal Nayagan",
+        "avatara_sthalam": "Thiruvanjikkalam (Kerala)",
         "thirunakshatram": "Masi – Punarpoosam",
-        "avatara_sthalam": "Thiruvanjikkalam",
         "amsam": "Kaustubha Mani (Lord's Gem)",
+        "acharyan": "Senai Mudhaliar",
         "works": "Perumal Thirumozhi, Mukunda Mala",
         "url": "https://acharyas.koyil.org/index.php/2013/01/18/kulasekara-azhwar-english/",
     },
     {
-        "name": "Periyalwar (Vishnuchittha)",
-        "thirunakshatram": "Aani – Swathi",
+        "num": 6,
+        "name": "Periyalwar",
+        "real_names": "Vishnuchittha, Bhattar Piran",
         "avatara_sthalam": "Srivilliputhur",
+        "thirunakshatram": "Aani – Swathi",
         "amsam": "Garuda",
+        "acharyan": "Senai Mudhaliar",
         "works": "Thiruppallandu, Periyalwar Thirumozhi",
         "url": "https://acharyas.koyil.org/index.php/2013/01/20/periyazhwar-english/",
     },
     {
-        "name": "Andal (Goda Devi)",
-        "thirunakshatram": "Aadi – Pooram",
+        "num": 7,
+        "name": "Andal",
+        "real_names": "Goda Devi, Kodhai Nachiyar, Choodikodutha Sudarkodi",
         "avatara_sthalam": "Srivilliputhur",
+        "thirunakshatram": "Aadi – Pooram",
         "amsam": "Bhoomi Piratti",
+        "acharyan": "Periyalwar",
         "works": "Thiruppavai, Nachiyar Thirumozhi",
         "url": "https://acharyas.koyil.org/index.php/2012/12/16/andal-english/",
     },
     {
-        "name": "Thondaradippodi Alwar (Vipranarayana)",
-        "thirunakshatram": "Margazhi – Kettai",
+        "num": 8,
+        "name": "Thondaradippodi Alwar",
+        "real_names": "Vipranarayana, Bhaktanghrirenu",
         "avatara_sthalam": "Thirumandangudi",
+        "thirunakshatram": "Margazhi – Kettai",
         "amsam": "Vanamala (Lord's Garland)",
+        "acharyan": "Senai Mudhaliar",
         "works": "Thirumalai, Thiruppalliyezhuchi",
         "url": "https://acharyas.koyil.org/index.php/2013/01/08/thondaradippodi-azhwar-english/",
     },
     {
-        "name": "Thiruppan Alwar (Munivahana)",
-        "thirunakshatram": "Karthigai – Rohini",
+        "num": 9,
+        "name": "Thiruppan Alwar",
+        "real_names": "Munivahana, Pan Perumal, Yogivaha",
         "avatara_sthalam": "Uraiyur (Thirukkozhi)",
+        "thirunakshatram": "Karthigai – Rohini",
         "amsam": "Srivatsam (Mark on Lord's Chest)",
+        "acharyan": "Senai Mudhaliar",
         "works": "Amalanadhipiran",
         "url": "https://acharyas.koyil.org/index.php/2013/01/21/thiruppanazhwar-english/",
     },
     {
-        "name": "Thirumangai Alwar (Sri Parakala)",
-        "thirunakshatram": "Karthigai – Karthigai",
+        "num": 10,
+        "name": "Thirumangai Alwar",
+        "real_names": "Neelan, Kaliyan, Sri Parakala, Thirumangai Mannan",
         "avatara_sthalam": "Thirukkuraiyalur",
+        "thirunakshatram": "Karthigai – Karthigai",
         "amsam": "Sarngam (Lord's Bow)",
+        "acharyan": "Sriman Narayanan",
         "works": "Periya Thirumozhi, Thirukkurundhandagam, Thirunedundhandagam, Thiruvezhukkurrirukkai, Siriya & Periya Thirumadal",
         "url": "https://acharyas.koyil.org/index.php/2013/01/23/thirumangai-azhwar-english/",
     },
 ]
+
+
+def clean_koyil_text(text):
+    """Fixes koyil.org's mixed-case transliteration (e.g., kAnchipuram -> Kanchipuram)."""
+    def fix_word(match):
+        w = match.group(0)
+        # Keep normal words and ALL-CAPS acronyms untouched; fix weird mid-word capitals
+        if any(c.isupper() for c in w[1:]) and not w.isupper():
+            w = w.lower()
+        return w
+
+    text = re.sub(r"\b[A-Za-z]+\b", fix_word, text)
+    # Capitalize the start of sentences
+    text = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), text)
+    # Capitalize common Sri Vaishnava proper nouns cleanly
+    proper_nouns = [
+        "alwar", "azhwar", "azhwars", "alwars", "perumal", "emperuman", "sriman",
+        "narayana", "narayanan", "vishnu", "krishna", "rama", "ranganatha", "srirangam",
+        "kanchipuram", "srivilliputhur", "thirukkovilur", "poigai", "bhoothath", "pey",
+        "nammalwar", "nammazhwar", "andal", "periyalwar", "periyazhwar", "thirumangai",
+        "kulasekara", "thirumazhisai", "madhurakavi", "thondaradippodi", "thiruppan",
+        "garuda", "lakshmi", "piratti", "vedas", "prabandham", "thiruvaimozhi", "thiruppavai",
+    ]
+    for noun in proper_nouns:
+        text = re.sub(rf"\b{noun}\b", noun.capitalize(), text, flags=re.IGNORECASE)
+    return text
 
 
 def load_state():
@@ -122,48 +178,48 @@ def fetch_html(url, retries=3):
             return resp.text
         except requests.RequestException as e:
             if attempt == retries:
-                raise RuntimeError(f"Failed to fetch {url} after {retries} attempts: {e}")
+                raise RuntimeError(f"Failed to fetch {url}: {e}")
             time.sleep(3 * attempt)
 
 
 def extract_alwar_image(soup, content):
-    """Finds the main Alwar photo from the article (or og:image fallback)."""
     for img in content.find_all("img", src=True):
         src = img.get("data-orig-file") or img.get("src", "")
         if src.startswith("http") and "gravatar" not in src and "emoji" not in src:
-            return src.split("?")[0]  # Strip resize query params for full quality
-
+            return src.split("?")[0]
     og_image = soup.find("meta", property="og:image")
     if og_image and og_image.get("content", "").startswith("http"):
         return og_image["content"]
-
     return None
 
 
 def fetch_story_data(url):
     html = fetch_html(url)
     soup = BeautifulSoup(html, "html.parser")
-
     content = soup.find("div", class_="entry-content") or soup.find("article")
     if not content:
         raise RuntimeError(f"Could not find article content at {url}")
 
     image_url = extract_alwar_image(soup, content)
 
-    # Remove WordPress share buttons, scripts, and navigation widgets
     for unwanted in content.find_all(["script", "style", "div"], class_=re.compile(r"sharedaddy|jp-relatedposts|wpcnt")):
         unwanted.decompose()
 
     paragraphs = []
+    skip_prefixes = (
+        "thirunakshathram", "avathara sthalam", "acharyan", "works :", "works:",
+        "in the previous article", "sri:", "srimathe ", "place :", "star :",
+    )
+
     for elem in content.find_all(["p", "li", "h2", "h3", "blockquote"]):
         if elem.find_parent(["li", "blockquote"]):
             continue
 
-        text = re.sub(r"\s+", " ", elem.get_text(" ", strip=True)).strip()
-        if not text:
+        raw_text = re.sub(r"\s+", " ", elem.get_text(" ", strip=True)).strip()
+        if not raw_text:
             continue
 
-        lower = text.lower()
+        lower = raw_text.lower()
         if (
             lower.startswith("adiyen ")
             or lower.startswith("archived in ")
@@ -173,8 +229,11 @@ def fetch_story_data(url):
         ):
             break
 
-        if lower.startswith("in the previous article") or lower.startswith("sri:") or lower.startswith("srimathe "):
+        # Skip koyil.org's raw bio lines since we show a clean Kavi Parichaya card
+        if lower.startswith(skip_prefixes):
             continue
+
+        text = clean_koyil_text(raw_text)
 
         if elem.name == "li":
             text = f"• {text}"
@@ -186,7 +245,6 @@ def fetch_story_data(url):
     if not paragraphs:
         raise RuntimeError(f"No story paragraphs extracted from {url}")
 
-    # Split cleanly into chunks under MAX_CHARS
     parts = []
     current = ""
     for para in paragraphs:
@@ -226,8 +284,7 @@ def send_webhook(payload, retries=3):
         if resp.status_code in (200, 204):
             return
         if resp.status_code == 429:
-            retry_after = resp.json().get("retry_after", 5)
-            time.sleep(retry_after)
+            time.sleep(resp.json().get("retry_after", 5))
             continue
         if attempt == retries:
             raise RuntimeError(f"Discord webhook failed ({resp.status_code}): {resp.text}")
@@ -245,55 +302,59 @@ def main():
     if part_idx >= len(parts):
         part_idx = 0
 
-    is_intro_part = part_idx == 0
-    has_next_part = part_idx + 1 < len(parts)
-    part_label = "Introduction & Part 1" if is_intro_part else f"Part {part_idx + 1}"
+    is_intro = part_idx == 0
+    has_next = part_idx + 1 < len(parts)
+    embeds = []
 
-    embed = {
-        "title": f"🪷 {alwar['name']} — {part_label} of {len(parts)}",
+    # 1. On Part 1 only: Send Kavi Parichaya Card (with Photo) FIRST
+    if is_intro:
+        parichaya_embed = {
+            "title": f"🪷 {alwar['num']}. {alwar['name']} — Parichaya",
+            "color": 15844367,  # Gold
+            "fields": [
+                {"name": "📛 Real / Other Names", "value": alwar["real_names"], "inline": False},
+                {"name": "📍 Avatara Sthalam (Birthplace)", "value": alwar["avatara_sthalam"], "inline": False},
+                {"name": "🗓️ Thirunakshatram", "value": alwar["thirunakshatram"], "inline": True},
+                {"name": "✨ Amsam", "value": alwar["amsam"], "inline": True},
+                {"name": "🙏 Acharyan", "value": alwar["acharyan"], "inline": True},
+                {"name": "📜 Divya Prabandham Works", "value": alwar["works"], "inline": False},
+            ],
+        }
+        if image_url:
+            parichaya_embed["image"] = {"url": image_url}
+        embeds.append(parichaya_embed)
+
+    # 2. Story Embed (starts cleanly from birth)
+    story_embed = {
+        "title": f"📖 {alwar['num']}. {alwar['name']} — Life Story (Part {part_idx + 1} of {len(parts)})",
         "description": parts[part_idx],
-        "color": 15844367,  # Gold
+        "color": 15105570,  # Deep Saffron
         "footer": {
-            "text": (
-                f"Alwar Entry {alwar_idx + 1}/{len(ALWARS)} • "
-                f"Part {part_idx + 1}/{len(parts)} • Source: acharyas.koyil.org"
-            )
+            "text": f"Entry {alwar['num']}/{len(ALWARS)} • Part {part_idx + 1}/{len(parts)} • Sri Vaishnava Guruparampara"
         },
     }
+    embeds.append(story_embed)
 
-    # Part 1 only: add Bio Intro Fields + Alwar Photo
-    if is_intro_part:
-        embed["fields"] = [
-            {"name": "🗓️ Thirunakshatram", "value": alwar["thirunakshatram"], "inline": True},
-            {"name": "📍 Avatara Sthalam", "value": alwar["avatara_sthalam"], "inline": True},
-            {"name": "✨ Amsam", "value": alwar["amsam"], "inline": False},
-            {"name": "📜 Divya Prabandham Works", "value": alwar["works"], "inline": False},
-        ]
-        if image_url:
-            embed["image"] = {"url": image_url}
+    send_webhook({"embeds": embeds})
+    print(f"Posted: {alwar['num']}. {alwar['name']} (Part {part_idx + 1}/{len(parts)})")
 
-    # 1. Post the main story embed
-    send_webhook({"embeds": [embed]})
-    print(f"Posted story: {alwar['name']} ({part_label} of {len(parts)})")
-
-    # 2. Post the separate link message (easy to delete after next part is posted)
+    # 3. Separate link message (easy to delete after next part posts)
     time.sleep(1.5)
-    if has_next_part:
+    if has_next:
         link_msg = (
-            f"📖 **Want to continue reading right now?** Read the full story here: <{alwar['url']}>\n"
+            f"🔗 **Want to read ahead?** Full story: <{alwar['url']}>\n"
             f"⏳ Or wait for **Part {part_idx + 2}** tomorrow at **9:00 AM IST**!"
         )
     else:
         link_msg = (
-            f"📖 **Full story link:** <{alwar['url']}>\n"
+            f"🔗 **Full story link:** <{alwar['url']}>\n"
             f"🌅 Tomorrow at **9:00 AM IST**, we begin the next Alwar's charithram!"
         )
 
     send_webhook({"content": link_msg})
-    print("Posted separate read-more link message.")
 
     # Advance state
-    if has_next_part:
+    if has_next:
         state["alwar_index"] = alwar_idx
         state["part_index"] = part_idx + 1
     else:
